@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Morning, Cutie ✨💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="state-twilight">
+  <!-- Dynamic Sky Backdrop -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-twilight"></div>
+    <div class="sky-sunrise"></div>
+    <div class="sky-aurora"></div>
+    <div class="sun-orb-bg"></div>
+    <div class="sunbeams"></div>
+  </div>
+
+  <!-- Fullscreen Interactive Canvas (Stars, Sakura, Floating Hearts, Sparkles, Fireworks) -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- STAGE 1: Sleepy Twilight Intro / Surprise Trigger -->
+  <main id="intro-stage" class="intro-stage">
+    <div class="intro-content">
+      <div class="moon-badge" aria-hidden="true">🌙 ✨</div>
+      <h1 class="intro-title">A Morning Surprise<br /><span>For You 💖</span></h1>
+
+      <button id="wake-btn" class="envelope-trigger" type="button" aria-label="Open your Good Morning surprise">
+        <span class="envelope-glow"></span>
+        <span class="envelope-body">
+          <span class="envelope-flap"></span>
+          <span class="wax-seal">💖</span>
+        </span>
+        <span class="trigger-label">Tap to Open ☀️</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- STAGE 2: Visual Romantic Good Morning Experience -->
+  <div id="main-stage" class="main-stage" hidden>
+    <!-- Top Floating Controls -->
+    <header class="top-bar">
+      <div class="time-pill">
+        <span class="pulse-dot"></span>
+        <span id="live-clock">07:00 AM</span>
+      </div>
+
+      <div class="top-actions">
+        <button id="music-btn" class="icon-pill-btn" type="button" aria-label="Toggle morning music">
+          <span class="btn-icon">🎵</span>
+          <span class="btn-text">On</span>
+        </button>
+        <button id="personalize-btn" class="icon-pill-btn" type="button" aria-label="Personalize name">
+          <span class="btn-icon">✨</span>
+          <span class="btn-text">Name</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Clean Hero Greeting -->
+    <section class="hero-section">
+      <p class="script-subtitle">Rise &amp; Shine ☀️</p>
+      <h1 class="main-greeting">
+        Good Morning, <span id="recipient-name" class="highlight-name">Cutie</span>! 💖
+      </h1>
+    </section>
+
+    <!-- Visual Centerpiece: Romantic Anime Card + Animated Stickers -->
+    <section class="visual-stage">
+      <!-- Floating Animated GIF-style Emojis around the card -->
+      <div class="floating-stickers" aria-hidden="true">
+        <span class="gif-emoji ge-1">🥰</span>
+        <span class="gif-emoji ge-2">💋</span>
+        <span class="gif-emoji ge-3">🦋</span>
+        <span class="gif-emoji ge-4">🌸</span>
+        <span class="gif-emoji ge-5">🫶</span>
+        <span class="gif-emoji ge-6">💞</span>
+      </div>
+
+      <div id="anime-card" class="anime-card" tabindex="0" role="button" aria-label="Tap for romantic heart burst">
+        <div class="card-aura" aria-hidden="true"></div>
+        <div class="magic-orbit" aria-hidden="true">
+          <span class="orbit-star os-1">✦</span>
+          <span class="orbit-star os-2">✧</span>
+          <span class="orbit-star os-3">✨</span>
+          <span class="orbit-star os-4">⋆</span>
+        </div>
+
+        <!-- Cute Kawaii Stickers pinned to card -->
+        <div class="kawaii-sticker ks-top-left" aria-hidden="true">☀️ Morning!</div>
+        <div class="kawaii-sticker ks-top-right" aria-hidden="true">XOXO 💋</div>
+        <div class="kawaii-sticker ks-bottom-right" aria-hidden="true">100% Yours 💖</div>
+
+        <div class="anime-frame">
+          <img
+            src="assets/anime-morning-romantic.jpg"
+            alt="Romantic anime couple in warm morning sunlight"
+            class="anime-img"
+          />
+          <div class="prism-sweep" aria-hidden="true"></div>
+          <div class="blush-overlay" id="blush-overlay"></div>
+          <div class="heart-pulse-badge" aria-hidden="true">💓</div>
+        </div>
+      </div>
+
+      <!-- Visual Effect Triggers (Pure Effects & Stickers, No Long Text) -->
+      <div class="effects-bar">
+        <button class="fx-btn" data-fx="hearts" type="button">
+          <span class="fx-emoji anim-bounce">💖</span>
+          <span>Hearts</span>
+        </button>
+        <button class="fx-btn" data-fx="kisses" type="button">
+          <span class="fx-emoji anim-wiggle">💋</span>
+          <span>Kisses</span>
+        </button>
+        <button class="fx-btn" data-fx="butterflies" type="button">
+          <span class="fx-emoji anim-float">🦋</span>
+          <span>Sakura</span>
+        </button>
+        <button class="fx-btn fx-hug" data-fx="hug" type="button">
+          <span class="fx-emoji anim-hug-pop">🤗</span>
+          <span>Hug</span>
+        </button>
+        <button class="fx-btn fx-magic" data-fx="magic" type="button">
+          <span class="fx-emoji anim-magic-spin">🪄</span>
+          <span>Magic</span>
+        </button>
+      </div>
+
+      <!-- Animated Emoji Sticker Dock -->
+      <div class="sticker-dock" aria-label="Tap emojis for sticker bursts">
+        <button class="sticker-pop-btn" data-emoji="🥰" type="button" aria-label="Send loving face">🥰</button>
+        <button class="sticker-pop-btn" data-emoji="😘" type="button" aria-label="Send kiss">😘</button>
+        <button class="sticker-pop-btn" data-emoji="🫶" type="button" aria-label="Send heart hands">🫶</button>
+        <button class="sticker-pop-btn" data-emoji="☕" type="button" aria-label="Send morning coffee">☕</button>
+        <button class="sticker-pop-btn" data-emoji="🍓" type="button" aria-label="Send strawberry">🍓</button>
+        <button class="sticker-pop-btn" data-emoji="🌈" type="button" aria-label="Send rainbow">🌈</button>
+        <button class="sticker-pop-btn" data-emoji="🎀" type="button" aria-label="Send ribbon">🎀</button>
+        <button class="sticker-pop-btn" data-emoji="💞" type="button" aria-label="Send revolving hearts">💞</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: Quick Name Personalize -->
+  <div id="personalize-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="personalize-heading">
+    <div class="modal-card glass-modal">
+      <button class="modal-close" id="close-personalize-btn" type="button" aria-label="Close">✕</button>
+      <h2 id="personalize-heading" class="modal-title">✨ Personalize Name</h2>
+      <form id="personalize-form" class="personalize-form">
+        <label>
+          <span>Their Name</span>
+          <input type="text" id="input-to" placeholder="e.g. My Angel" maxlength="30" />
+        </label>
+        <button type="submit" class="primary-btn">Apply &amp; Copy Link 🔗</button>
+        <p id="copy-status" class="copy-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
